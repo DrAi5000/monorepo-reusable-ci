@@ -1,0 +1,12 @@
+name: Worker CI
+
+on: 
+  pull_request:
+    paths: 
+      - "worker/**"
+
+jobs:
+  call-check:
+    uses: ./.github/workflows/reusable-check.yml
+    with:
+      dir: worker
