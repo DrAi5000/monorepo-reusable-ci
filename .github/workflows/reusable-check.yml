@@ -1,0 +1,24 @@
+name: Reusable Check
+
+on:
+  workflow_call:
+    inputs:
+      dir:
+        required: true
+        type: string
+
+    outputs:
+      status:
+        value: ${{ jobs.check.outputs.res }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      res: ${{ steps.run.outputs.res }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: run
+        run: |
+          python3 -m compileall -q ${{ inputs.dir }}
+          echo "res=passed-${{ inputs.dir }}" >> $GITHUB_OUTPUT
