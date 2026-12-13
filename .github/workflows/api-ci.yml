@@ -15,4 +15,4 @@ jobs:
     runs-on: ubuntu-latest
     needs: call-check
     steps:
-      - run: echo "Result: ${{ needs.call-check.outputs.status }}"
+      - run: echo "Result ${{ needs.call-check.outputs.status }}"
